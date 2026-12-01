@@ -31,6 +31,7 @@ public class Examen {
         String orden = "";
         int capturadas = 0;
         while (!orden.equals("q") && capturadas < gallinas.length) {
+            limpiarPantalla();
             dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
             System.out.println("Gallinas capturadas: " + capturadas + "/" + gallinas.length);
             System.out.print("W/A/S/D para mover, Q para salir: ");
@@ -150,8 +151,35 @@ public class Examen {
                         nuevaColumna, filaCampesino, columnaCampesino)) {
                     gallinas[indice][0] = nuevaFila;
                     gallinas[indice][1] = nuevaColumna;
+                    if (mundo[nuevaFila][nuevaColumna] == 4) {
+                        usarTobogan(mundo, gallinas, indice, filaCampesino, columnaCampesino);
+                    }
                 }
             }
+        }
+    }
+
+    static int[] buscarOtraBoca(int[][] mundo, int filaEntrada, int columnaEntrada) {
+        int[] salida = { -1, -1 };
+        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                if (mundo[fila][columna] == 4
+                        && (fila != filaEntrada || columna != columnaEntrada)) {
+                    salida[0] = fila;
+                    salida[1] = columna;
+                }
+            }
+        }
+        return salida;
+    }
+
+    static void usarTobogan(int[][] mundo, int[][] gallinas, int indice,
+            int filaCampesino, int columnaCampesino) {
+        int[] salida = buscarOtraBoca(mundo, gallinas[indice][0], gallinas[indice][1]);
+        if (puedeMoverGallina(mundo, gallinas, salida[0], salida[1],
+                filaCampesino, columnaCampesino)) {
+            gallinas[indice][0] = salida[0];
+            gallinas[indice][1] = salida[1];
         }
     }
 
