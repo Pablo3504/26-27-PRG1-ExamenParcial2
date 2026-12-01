@@ -29,8 +29,10 @@ public class Examen {
 
         Scanner scanner = new Scanner(System.in);
         String orden = "";
-        while (!orden.equals("q")) {
+        int capturadas = 0;
+        while (!orden.equals("q") && capturadas < gallinas.length) {
             dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
+            System.out.println("Gallinas capturadas: " + capturadas + "/" + gallinas.length);
             System.out.print("W/A/S/D para mover, Q para salir: ");
             if (scanner.hasNext()) {
                 orden = scanner.next().toLowerCase();
@@ -52,6 +54,14 @@ public class Examen {
                 filaCampesino = nuevaFila;
                 columnaCampesino = nuevaColumna;
             }
+            if (!orden.equals("q") && capturarGallina(gallinas, filaCampesino, columnaCampesino)) {
+                capturadas++;
+            }
+        }
+        if (capturadas == gallinas.length) {
+            System.out.println("Has capturado todas las gallinas.");
+        } else {
+            System.out.println("Partida terminada. Gallinas capturadas: " + capturadas);
         }
         scanner.close();
     }
@@ -84,6 +94,18 @@ public class Examen {
         return fila >= 0 && fila < mundo.length
                 && columna >= 0 && columna < mundo[fila].length
                 && (mundo[fila][columna] == 0 || mundo[fila][columna] == 4);
+    }
+
+    static boolean capturarGallina(int[][] gallinas, int fila, int columna) {
+        boolean capturada = false;
+        for (int indice = 0; indice < gallinas.length; indice++) {
+            if (gallinas[indice][0] == fila && gallinas[indice][1] == columna) {
+                gallinas[indice][0] = -1;
+                gallinas[indice][1] = -1;
+                capturada = true;
+            }
+        }
+        return capturada;
     }
 
     static void limpiarPantalla() {
