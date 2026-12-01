@@ -27,7 +27,33 @@ public class Examen {
 
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
 
-        dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
+        Scanner scanner = new Scanner(System.in);
+        String orden = "";
+        while (!orden.equals("q")) {
+            dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
+            System.out.print("W/A/S/D para mover, Q para salir: ");
+            if (scanner.hasNext()) {
+                orden = scanner.next().toLowerCase();
+            } else {
+                orden = "q";
+            }
+            int nuevaFila = filaCampesino;
+            int nuevaColumna = columnaCampesino;
+            if (orden.equals("w")) {
+                nuevaFila--;
+            } else if (orden.equals("s")) {
+                nuevaFila++;
+            } else if (orden.equals("a")) {
+                nuevaColumna--;
+            } else if (orden.equals("d")) {
+                nuevaColumna++;
+            }
+            if (casillaTransitable(mundo, nuevaFila, nuevaColumna)) {
+                filaCampesino = nuevaFila;
+                columnaCampesino = nuevaColumna;
+            }
+        }
+        scanner.close();
     }
 
     static void dibujarMundo(int[][] mundo, String[] mosaicos, int filaCampesino,
@@ -52,6 +78,12 @@ public class Examen {
             }
             System.out.println();
         }
+    }
+
+    static boolean casillaTransitable(int[][] mundo, int fila, int columna) {
+        return fila >= 0 && fila < mundo.length
+                && columna >= 0 && columna < mundo[fila].length
+                && (mundo[fila][columna] == 0 || mundo[fila][columna] == 4);
     }
 
     static void limpiarPantalla() {
